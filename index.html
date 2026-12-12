@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - Opiq & Nurin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-cream: #fbf7f0;
+            --bg-soft: #f3ece0;
+            --card-white: rgba(255, 255, 255, 0.94);
+            --gold: #b88b2a;
+            --gold-light: #e5c675;
+            --slate-blue: #3b5b78;
+            --maroon-soft: #6e2630;
+            --text-main: #2d2a26;
+            --text-muted: #665f56;
+            --border-gold: rgba(184, 139, 42, 0.35);
+            --shadow-soft: 0 14px 35px rgba(59, 91, 120, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            line-height: 1.75;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(167, 199, 224, 0.24) 0%, transparent 38%),
+                radial-gradient(circle at 88% 22%, rgba(235, 190, 175, 0.22) 0%, transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(229, 198, 117, 0.18) 0%, transparent 45%);
+        }
+
+        /* --- OPENING COVER --- */
+        #cover-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: linear-gradient(160deg, rgba(251, 247, 240, 0.95), rgba(238, 244, 248, 0.96));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.7s ease;
+        }
+
+        #cover-gate.hide {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .cover-card {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid var(--border-gold);
+            border-radius: 28px;
+            padding: 40px 26px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(45, 42, 38, 0.1);
+            position: relative;
+        }
+
+        .cover-card::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border: 1px dashed rgba(184, 139, 42, 0.35);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        .label-top {
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .script-title {
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(2.8rem, 8vw, 3.8rem);
+            color: var(--slate-blue);
+            line-height: 1.15;
+            margin: 10px 0 14px;
+        }
+
+        .guest-box {
+            background: var(--bg-cream);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 18px 0 24px;
+        }
+
+        .guest-box p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .guest-box h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.55rem;
+            color: var(--text-main);
+            margin-top: 4px;
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--gold), #cfa343);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 13px 26px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(184, 139, 42, 0.28);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            text-decoration: none;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(184, 139, 42, 0.36);
+        }
+
+        /* --- LAYOUT UTAMA --- */
+        .container {
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 28px 16px 80px;
+        }
+
+        .section-card {
+            background: var(--card-white);
+            border: 1px solid var(--border-gold);
+            border-radius: 24px;
+            padding: 32px 22px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* --- KATA MUTIARA AWALAN --- */
+        .opening-quotes-banner {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(245, 239, 228, 0.96));
+            border: 1.5px solid var(--border-gold);
+            border-radius: 28px;
+            padding: 36px 24px;
+            margin-bottom: 22px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .quote-hero-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(1.22rem, 3.5vw, 1.52rem);
+            color: var(--slate-blue);
+            line-height: 1.65;
+            max-width: 580px;
+            margin: 12px auto 10px;
+        }
+
+        .quote-sub-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+            max-width: 540px;
+            margin: 0 auto 20px;
+        }
+
+        .bismillah {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-top: 12px;
+        }
+
+        .salam {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--slate-blue);
+            margin: 4px 0 12px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--slate-blue);
+            font-weight: 700;
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 10px auto 0;
+        }
+
+        .prayer-opening {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.22rem;
+            text-align: center;
+            color: var(--text-main);
+            margin-bottom: 22px;
+        }
+
+        /* --- MEMPELAI + FOTO --- */
+        .couple-wrap {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            text-align: center;
+        }
+
+        .person-box {
+            background: var(--bg-cream);
+            border: 1px solid rgba(184, 139, 42, 0.28);
+            border-radius: 22px;
+            padding: 26px 18px;
+        }
+
+        .bride-avatar-frame {
+            width: 136px;
+            height: 136px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--slate-blue));
+            box-shadow: 0 10px 24px rgba(59, 91, 120, 0.15);
+        }
+
+        .bride-avatar-frame img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            background: #fff;
+        }
+
+        .person-role {
+            font-size: 0.74rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .person-name {
+            font-family: 'Alex Brush', cursive;
+            font-size: 2.55rem;
+            color: var(--maroon-soft);
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .person-parent {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+        }
+
+        .person-parent strong {
+            color: var(--text-main);
+        }
+
+        .amp-symbol {
+            font-family: 'Alex Brush', cursive;
+            font-size: 2.5rem;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        /* --- DETAIL RESEPSI & MAPS --- */
+        .resepsi-box {
+            background: linear-gradient(135deg, #fffdf9, #f4f8fb);
+            border: 1.5px solid var(--border-gold);
+            border-radius: 20px;
+            padding: 24px 20px;
+            margin: 18px 0 22px;
+        }
+
+        .resepsi-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--slate-blue);
+            margin-bottom: 14px;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 95px 1fr;
+            gap: 8px;
+            padding: 7px 0;
+            border-bottom: 1px dashed rgba(184, 139, 42, 0.22);
+            font-size: 0.93rem;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-key {
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .detail-val {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .maps-action {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .closing-words {
+            text-align: center;
+            font-size: 0.93rem;
+            color: var(--text-muted);
+            margin-top: 16px;
+        }
+
+        .closing-words .salam-penutup {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.18rem;
+            color: var(--slate-blue);
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* --- GALERI FOTO --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (min-width: 560px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 14px;
+            }
+        }
+
+        .gallery-card {
+            aspect-ratio: 1 / 1;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid #fff;
+            box-shadow: 0 8px 20px rgba(45, 42, 38, 0.08);
+            background: var(--bg-soft);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.07);
+        }
+
+        /* --- TURUT MENGUNDANG --- */
+        .invited-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 640px) {
+            .invited-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .invited-box {
+            background: var(--bg-cream);
+            border: 1px solid rgba(59, 91, 120, 0.16);
+            border-radius: 18px;
+            padding: 18px 16px;
+        }
+
+        .invited-box h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            color: var(--slate-blue);
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .invited-list {
+            list-style: none;
+            font-size: 0.85rem;
+            color: var(--text-main);
+        }
+
+        .invited-list li {
+            padding: 3px 0;
+        }
+
+        /* --- KELUARGA BERBAHAGIA --- */
+        .family-list {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .family-item {
+            background: var(--bg-cream);
+            border-radius: 14px;
+            padding: 10px 14px;
+            border: 1px solid rgba(184, 139, 42, 0.22);
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .footer-couple {
+            text-align: center;
+            padding: 26px 12px 10px;
+        }
+
+        .footer-couple .names-end {
+            font-family: 'Alex Brush', cursive;
+            font-size: 2.8rem;
+            color: var(--slate-blue);
+        }
+
+        /* --- REVEAL ANIMATION --- */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- FLOATING MUSIC BUTTON --- */
+        .music-fab {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 900;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1.5px solid var(--gold);
+            background: #fff;
+            color: var(--slate-blue);
+            font-size: 1.15rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="musik.mpeg" type="audio/mpeg">
+    </audio>
+
+    <button id="musicBtn" class="music-fab" onclick="toggleMusic()" title="Putar / Jeda Musik">🎵</button>
+
+    <!-- HALAMAN PEMBUKA -->
+    <div id="cover-gate">
+        <div class="cover-card">
+            <div class="label-top">Undangan Resepsi Pernikahan</div>
+            <h1 class="script-title">Opiq &amp; Nurin</h1>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">
+                Rabu, 06 Januari 2027
+            </p>
+
+            <div class="guest-box">
+                <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                <h2 id="guestName">Tamu Undangan</h2>
+            </div>
+
+            <button class="btn-gold" onclick="openInvite()">Buka Undangan</button>
+        </div>
+    </div>
+
+    <!-- KONTEN UTAMA -->
+    <main class="container" id="mainInvite">
+
+        <!-- AWALAN: KATA MUTIARA PERNIKAHAN -->
+        <section class="opening-quotes-banner fade-up">
+            <div class="label-top">Mutiara Pernikahan</div>
+            <p class="quote-hero-text">
+                “Cinta sejati bukan sekadar menemukan seseorang yang sempurna, melainkan belajar saling melengkapi, menjaga, dan menumbuhkan ridho Allah dalam setiap langkah bersama.”
+            </p>
+            <p class="quote-sub-text">
+                “Dalam ikatan suci pernikahan, dua hati disatukan bukan hanya untuk saling memiliki, tetapi untuk saling menguatkan dalam suka maupun duka hingga ke surga.”
+            </p>
+
+            <div class="divider"></div>
+
+            <div class="bismillah">Bismillahirrohmannirrohim</div>
+            <div class="salam">Assalamu’alaikum Warahmatullahi Wabarakatuh</div>
+            <p style="font-size: 0.94rem; color: var(--text-main);">
+                Dengan memohon Rahmat &amp; Ridho Allah SWT, kami bermaksud untuk menyelenggarakan
+                <strong>Resepsi Pernikahan Putra-putri kami</strong>, yang Insya Allah akan diselenggarakan pada:
+            </p>
+
+            <div class="resepsi-box" style="text-align: left;">
+                <div class="resepsi-title">Resepsi</div>
+                <div class="detail-row">
+                    <span class="detail-key">Hari</span>
+                    <span class="detail-val">: Rabu Malam Kamis</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-key">Tanggal</span>
+                    <span class="detail-val">: 06 Januari 2027</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-key">Pukul</span>
+                    <span class="detail-val">: 08.00 Wib. s/d selesai</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-key">Tempat</span>
+                    <span class="detail-val">: Kp. Kubang Laban Rt.06\02 Ds. Lambangsari Kec. Bojonegara Kab. Serang-Banten</span>
+                </div>
+
+                <div class="maps-action">
+                    <a href="https://maps.google.com/maps?q=-5.9762629%2C106.0649823&z=17&hl=id" target="_blank" rel="noopener noreferrer" class="btn-gold">
+                        📍 Buka Lokasi Google Maps
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOA PEMBUKA & MEMPELAI + FOTO -->
+        <section class="section-card fade-up">
+            <p class="prayer-opening">
+                “Maha Suci Allah yang telah menciptakan Makhluk-Nya berpasang-pasangan. Ya Allah perkenankanlah kami menikahkan putra-putri kami :”
+            </p>
+
+            <div class="couple-wrap">
+                <div class="person-box">
+                    <div class="bride-avatar-frame">
+                        <img src="pria.jpeg" alt="Foto Rafiqurrahman" onerror="this.src='https://via.placeholder.com/200?text=Foto+Pria'">
+                    </div>
+                    <div class="person-role">Mempelai Pria</div>
+                    <div class="person-name">Rafiqurrahman</div>
+                    <p class="person-parent">
+                        Putra Ke-1 <strong>Bpk. Rahmatullah (Alm.) &amp; Ibu Istiqomah</strong>
+                    </p>
+                </div>
+
+                <div class="amp-symbol">&amp;</div>
+
+                <div class="person-box">
+                    <div class="bride-avatar-frame">
+                        <img src="wanita.jpeg" alt="Foto Nurin Mafazatul Juliani" onerror="this.src='https://via.placeholder.com/200?text=Foto+Wanita'">
+                    </div>
+                    <div class="person-role">Mempelai Wanita</div>
+                    <div class="person-name">Nurin Mafazatul Juliani</div>
+                    <p class="person-parent">
+                        Putri Ke-2 <strong>Bpk. Haeruli &amp; Ibu Juleha (Almh.)</strong>
+                    </p>
+                </div>
+            </div>
+
+            <div class="closing-words">
+                <p>
+                    Merupakan suatu kehormatan dan kebahagiaan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan do’a restunya kepada putra-putri kami
+                </p>
+                <p style="margin-top: 10px;">
+                    Atas kehadiran dan do’a restu Bapak/Ibu/Saudara/i kami ucapkan terima kasih
+                </p>
+                <p class="salam-penutup">Wassalamu’alaikum Warahmatullahi Wabarakatuh.</p>
+            </div>
+        </section>
+
+        <!-- GALERI FOTO -->
+        <section class="section-card fade-up">
+            <div class="section-heading">
+                <h2>Galeri Foto</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-card"><img src="galeri-1.jpeg" alt="Galeri Foto 1" onerror="this.src='https://via.placeholder.com/300?text=Foto+1'"></div>
+                <div class="gallery-card"><img src="galeri-2.jpeg" alt="Galeri Foto 2" onerror="this.src='https://via.placeholder.com/300?text=Foto+2'"></div>
+                <div class="gallery-card"><img src="galeri-3.jpeg" alt="Galeri Foto 3" onerror="this.src='https://via.placeholder.com/300?text=Foto+3'"></div>
+                <div class="gallery-card"><img src="galeri-4.jpeg" alt="Galeri Foto 4" onerror="this.src='https://via.placeholder.com/300?text=Foto+4'"></div>
+                <div class="gallery-card"><img src="galeri-5.jpeg" alt="Galeri Foto 5" onerror="this.src='https://via.placeholder.com/300?text=Foto+5'"></div>
+                <div class="gallery-card"><img src="galeri-6.jpeg" alt="Galeri Foto 6" onerror="this.src='https://via.placeholder.com/300?text=Foto+6'"></div>
+            </div>
+        </section>
+
+        <!-- TURUT MENGUNDANG -->
+        <section class="section-card fade-up">
+            <div class="section-heading">
+                <h2>Turut Mengundang</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="invited-grid">
+                <div class="invited-box">
+                    <h3>Turut Mengundang Mempelai Pria</h3>
+                    <ol class="invited-list">
+                        <li>1. Bpk. Deni Hardiyani (Kades Lambangsari)</li>
+                        <li>2. Bpk. KH. Bahaudin Tokoh Masyarakat Kep. Yayasan Nurul Hidayah (Orang Tua)</li>
+                        <li>3. Bpk. Hamdani (Kakek)</li>
+                        <li>4. Bpk. Ust. Sarbani (Uwa)</li>
+                        <li>5. Bpk. Ust. Satibi (Uwa)</li>
+                        <li>6. Bpk. Imadul Huda S.Ag (Kepsek MA Nurul Hidayah-Kakak)</li>
+                        <li>8. Bpk. Maskur Zaman S.Ag (Kakak)</li>
+                        <li>9. Bpk. Aliman Farid (Kakak)</li>
+                        <li>10. Bpk. Mujiburahman (Kakak)</li>
+                        <li>11. Bpk. Ade Garnika S.Pdi</li>
+                        <li>12. Bpk. Zainal Muhibin S.Pd. I’M. Pd</li>
+                        <li>13. Bpk. Musofihin (Uwa)</li>
+                        <li>14. Bpk. Hasan Basri (Uwa)</li>
+                        <li>15. Bpk. Sumardi (Uwa)</li>
+                        <li>16. Bpk. Ust. Zainusshalihin (Uwa)</li>
+                        <li>17. Bpk. Ust. Ibrohim S.Ag (Uwa)</li>
+                        <li>18. Bpk. Suhibati (Rt.12)</li>
+                    </ol>
+                </div>
+
+                <div class="invited-box">
+                    <h3>Turut Mengundang Mempelai Wanita</h3>
+                    <ol class="invited-list">
+                        <li>1. Bpk. A. Maswi</li>
+                        <li>2. Bpk. Mansur</li>
+                        <li>3. Bpk. Sapturi</li>
+                        <li>4. Bpk. Ali Yusuf</li>
+                        <li>5. Ibu Jubaidah</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- KELUARGA YANG BERBAHAGIA -->
+        <section class="section-card fade-up">
+            <div class="section-heading">
+                <h2>Keluarga Yang Berbahagia</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="family-list">
+                <div class="family-item">Kel. Bpk. Rahmatullah (Alm.) &amp; Ibu Istiqomah</div>
+                <div class="family-item">Kel. Bpk. Tri Ferry Eka Putra / Bpk. Sambung &amp; Ibu Istiqomah</div>
+                <div class="family-item">Kel. Bpk. Haeruli &amp; Ibu Juleha (Alm.)</div>
+                <div class="family-item">Bpk. Haeruli &amp; Ibu Hajijah / Ibu Sambung</div>
+            </div>
+
+            <div class="footer-couple">
+                <div class="names-end">Opiq &amp; Nurin</div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const toGuest = params.get('to');
+        if (toGuest && toGuest.trim() !== '') {
+            document.getElementById('guestName').textContent = toGuest.trim();
+        }
+
+        const audio = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let isPlaying = false;
+
+        function openInvite() {
+            document.getElementById('cover-gate').classList.add('hide');
+            musicBtn.style.display = 'flex';
+            checkReveal();
+
+            if (audio) {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    musicBtn.textContent = '🎵';
+                }).catch(() => {
+                    isPlaying = false;
+                    musicBtn.textContent = '🔇';
+                });
+            }
+        }
+
+        function toggleMusic() {
+            if (!audio) return;
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                musicBtn.textContent = '🔇';
+            } else {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    musicBtn.textContent = '🎵';
+                }).catch(() => {});
+            }
+        }
+
+        function checkReveal() {
+            const elements = document.querySelectorAll('.fade-up');
+            const triggerBottom = window.innerHeight * 0.92;
+            elements.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < triggerBottom) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkReveal);
+        window.addEventListener('load', checkReveal);
+    </script>
+</body>
+</html>
